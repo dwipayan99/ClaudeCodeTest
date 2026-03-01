@@ -13,11 +13,35 @@ start tictactoe.html
 
 After making changes, just refresh the browser tab (F5). There is no compilation, bundling, or hot-reload.
 
+## Git Workflow (required)
+
+Commit and push to GitHub after every meaningful unit of work — a feature added, a bug fixed, a system changed. Never leave work uncommitted at the end of a session. The goal is that the remote always reflects a working, recoverable state.
+
+**Commit message format:**
+
+```
+Short imperative subject (under 72 chars)
+
+- Bullet describing what changed and why
+- Additional bullet if needed
+
+Co-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>
+```
+
+**After every commit, push immediately:**
+
+```
+git add <specific files>
+git commit -m "..."
+git push origin master
+```
+
+Never use `git add -A` or `git add .` — stage only the files that belong to the change. Do not batch unrelated changes into one commit.
+
 ## Repository Conventions
 
 - **One file per game.** All HTML, CSS, and JavaScript live in a single `.html` file. No external JS or CSS files.
 - **No dependencies.** The only allowed external resource is Google Fonts via CDN link in `<head>`. Everything else is self-contained.
-- **Git workflow:** Commit after each meaningful change with a descriptive message (subject line + bullet body). Push to `origin/master` after every commit so there is always a clean remote snapshot to revert to.
 - **localStorage key:** `tds_hs` stores the shooter high score. Clear it in DevTools → Application → Local Storage to reset.
 
 ## shooter.html Architecture
